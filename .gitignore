@@ -1,0 +1,68 @@
+
+# ==========================================
+# PHANTOM - Git Ignore
+# ==========================================
+
+# PlatformIO
+.pio/
+.piolibdeps/
+.platformio/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDEs and editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+
+# Build artifacts
+build/
+dist/
+out/
+*.elf
+*.map
+*.bin
+*.hex
+*.uf2
+
+# Test and coverage reports
+.coverage
+htmlcov/
+coverage.xml
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+
+# Generated documentation
+site/
