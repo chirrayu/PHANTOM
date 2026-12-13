@@ -1,0 +1,4 @@
+#ifndef PHANTOM_TEST_ADAFRUIT_GFX_H
+#define PHANTOM_TEST_ADAFRUIT_GFX_H
+
+#endif

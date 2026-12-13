@@ -3,15 +3,17 @@
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
+#include "phantom_logger.h"
+#include "phantom_boot.h"
 
 // ==========================================
 // PHANTOM OS - Core Interface
-// Version: 0.1.0
+// Version: 0.2.0
 // Target: ESP32-S3
 // ==========================================
 
 #ifndef PHANTOM_VERSION
-#define PHANTOM_VERSION "0.1.0"
+#define PHANTOM_VERSION "0.2.0"
 #endif
 
 // OLED configuration
@@ -68,7 +70,7 @@ bool initializeDisplay() {
         SSD1306_SWITCHCAPVCC,
         OLED_ADDRESS
     )) {
-        Serial.println("[ERROR] OLED initialization failed.");
+        Phantom::Logger::log(Phantom::LogLevel::ERROR, "OLED initialization failed.");
         return false;
     }
 
@@ -76,7 +78,7 @@ bool initializeDisplay() {
     display.setTextColor(SSD1306_WHITE);
     display.display();
 
-    Serial.println("[OK] OLED initialized.");
+    Phantom::Logger::log(Phantom::LogLevel::INFO, "OLED initialized.");
 
     return true;
 }
@@ -124,7 +126,7 @@ void drawMenu() {
     display.println("PHANTOM OS");
 
     display.setCursor(91, 0);
-    display.println("0.1");
+    display.println("0.2");
 
     display.drawLine(0, 10, 127, 10, SSD1306_WHITE);
 
@@ -221,7 +223,8 @@ void drawModuleScreen() {
         case 5:
             display.println("System Settings");
             display.println();
-            display.println("Firmware: 0.1.0");
+            display.print("Firmware: ");
+            display.println(PHANTOM_VERSION);
             display.println("Device: ESP32-S3");
             display.println("Mode: Passive");
             break;
@@ -292,33 +295,14 @@ void handleButtons() {
 // ==========================================
 
 void setup() {
-    Serial.begin(115200);
-    delay(1000);
-
-    pinMode(BTN_UP, INPUT_PULLUP);
-    pinMode(BTN_DOWN, INPUT_PULLUP);
-    pinMode(BTN_OK, INPUT_PULLUP);
-
-    Serial.println();
-    Serial.println("================================");
-    Serial.println("          PHANTOM OS");
-    Serial.println("================================");
-
-    Serial.println("System: Initializing");
-    Serial.println("MCU: ESP32-S3");
-    Serial.printf("Firmware: %s\n", PHANTOM_VERSION);
-    Serial.println("Mode: Passive Research");
-
-    oledReady = initializeDisplay();
+    oledReady = Phantom::BootManager::begin(initializeDisplay);
 
     if (oledReady) {
         drawBootScreen();
         drawMenu();
 
-        Serial.println("[UI] Main menu initialized.");
+        Phantom::Logger::log(Phantom::LogLevel::INFO, "Main menu initialized.");
     }
-
-    Serial.println("[SYSTEM] PHANTOM ONLINE");
 }
 
 // ==========================================
@@ -326,6 +310,12 @@ void setup() {
 // ==========================================
 
 void loop() {
+    static unsigned long lastSerialLog = 0;
+
+    if (millis() - lastSerialLog >= 2000) {
+        lastSerialLog = millis();
+        Serial.println("[PHANTOM] Serial heartbeat OK");
+    }
     if (oledReady) {
         handleButtons();
     }

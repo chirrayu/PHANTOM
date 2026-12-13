@@ -1,4 +1,3 @@
-
 {
   "version": 1,
   "author": "PHANTOM",
@@ -14,57 +13,47 @@
     {
       "type": "board-ssd1306",
       "id": "oled",
-      "top": 150,
-      "left": 180,
-      "attrs": {
-        "i2cAddress": "0x3c"
-      }
+      "top": 281.54,
+      "left": -143.77,
+      "attrs": { "i2cAddress": "0x3c" }
     },
     {
       "type": "wokwi-pushbutton",
       "id": "btnUp",
-      "top": 300,
-      "left": 20,
-      "attrs": {
-        "color": "green",
-        "label": "UP"
-      }
+      "top": 54.2,
+      "left": -220.8,
+      "attrs": { "color": "green", "label": "UP" }
     },
     {
       "type": "wokwi-pushbutton",
       "id": "btnDown",
-      "top": 300,
-      "left": 100,
-      "attrs": {
-        "color": "blue",
-        "label": "DOWN"
-      }
+      "top": 131,
+      "left": -211.2,
+      "attrs": { "color": "blue", "label": "DOWN" }
     },
     {
       "type": "wokwi-pushbutton",
       "id": "btnOk",
-      "top": 300,
-      "left": 180,
-      "attrs": {
-        "color": "red",
-        "label": "OK"
-      }
+      "top": 15.8,
+      "left": -288,
+      "attrs": { "color": "red", "label": "OK" }
     }
   ],
   "connections": [
-    ["esp:8", "oled:SDA", "green", []],
-    ["esp:9", "oled:SCL", "blue", []],
-    ["esp:3V3.1", "oled:VCC", "red", []],
-    ["esp:GND.1", "oled:GND", "black", []],
-
-    ["esp:4", "btnUp:1.l", "green", []],
-    ["esp:GND.1", "btnUp:2.l", "black", []],
-
-    ["esp:5", "btnDown:1.l", "blue", []],
-    ["esp:GND.1", "btnDown:2.l", "black", []],
-
-    ["esp:6", "btnOk:1.l", "red", []],
-    ["esp:GND.1", "btnOk:2.l", "black", []]
+    [ "esp:8", "oled:SDA", "green", [] ],
+    [ "esp:9", "oled:SCL", "blue", [] ],
+    [ "esp:3V3.1", "oled:VCC", "red", [] ],
+    [ "esp:GND.1", "oled:GND", "black", [] ],
+    [ "esp:4", "btnUp:1.l", "green", [] ],
+    [ "esp:GND.1", "btnUp:2.l", "black", [] ],
+    [ "esp:5", "btnDown:1.l", "blue", [] ],
+    [ "esp:GND.1", "btnDown:2.l", "black", [] ],
+    [ "esp:6", "btnOk:1.l", "red", [] ],
+    [ "esp:GND.1", "btnOk:2.l", "black", [] ]
   ],
-  "dependencies": {}
+  "dependencies": {},
+  "serialMonitor": {
+  "display": "always",
+  "collapse": false
+}
 }
